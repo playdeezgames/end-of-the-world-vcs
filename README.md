@@ -1,6 +1,6 @@
 # The End of the World Was Nice for the VCS
 
-[The End of the World Was Nice](https://github.com/playdeezgames/tggd-20seconds) on a 4K Atari 2600 cartridge: a meteor lands in exactly 20 seconds. Hug someone, pet the dog, eat the cake, watch the sky, call mum. Made to run in the [VCS Emulator](https://github.com/playdeezgames/vcs-emulator); not tried on real hardware.
+[The End of the World Was Nice](https://github.com/playdeezgames/tggd-20seconds) on a 4K Atari 2600 cartridge: a meteor lands in exactly 20 seconds. Hug someone, pet the dog, eat the cake, watch the sky, call mum. Made to run in the [VCS Emulator](https://github.com/playdeezgames/vcs-emulator). Also played on an Atari Flashback AR3080 (December 28, 2026); not tried on an original 2600.
 
 - **Joystick:** walk. Stand next to something and hold the button until the green bar is full; letting go starts it over.
 - **Reset:** starts again at once. Select does nothing.
