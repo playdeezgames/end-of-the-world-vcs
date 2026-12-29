@@ -24,12 +24,13 @@ between('<div class="row">\n  <label class="file">', '<details>', '''<div class=
   <button id="mute" aria-pressed="false">Mute</button>
   <button id="pause" aria-pressed="false">Pause</button>
   <button id="full">Full screen</button>
+  <button id="power">Start over</button>
   <a href="end-of-the-world.a26" download>Download the cartridge</a>
 </div>
 <div hidden>
   <input type="file" id="file"><button id="bw"></button><button id="left"></button><button id="right"></button>
   <select id="controller"><option value="0"></option></select><select id="region"><option value="-1"></option></select>
-  <select id="mapper"></select><button id="blend" aria-pressed="false"></button><button id="power"></button><button id="select"></button><button id="reset"></button>
+  <select id="mapper"></select><button id="blend" aria-pressed="false"></button><button id="select"></button><button id="reset"></button>
 </div>
 <details open>''')
 between("<summary>Keys and files</summary>", "</details>", '''<summary>How to play</summary>
@@ -39,6 +40,7 @@ between("<summary>Keys and files</summary>", "</details>", '''<summary>How to pl
     <tr><th>Do something</th><td>Stand next to it and hold Space until the green bar is full. Letting go starts it over.</td></tr>
     <tr><th>Time</th><td>The bar along the top.</td></tr>
     <tr><th>Again</th><td>Space, once it is over.</td></tr>
+    <tr><th>Saving</th><td>This browser keeps your place when the page closes. Start over wipes it.</td></tr>
     <tr><th>Other keys</th><td>P pause, M mute, F full screen</td></tr>
   </table>
 </details>''')
@@ -57,6 +59,7 @@ rom = docs / "end-of-the-world.a26"
 build = hashlib.sha1(b"".join((docs / f).read_bytes() for f in ("vcs.wasm", "odin.js", "end-of-the-world.a26"))).hexdigest()[:10]
 page, n = re.subn(r'(odin\.js|vcs\.wasm)\?v=\w+', rf"\1?v={build}", page)
 assert n == 2, "the emulator's page has changed: its file links"
+swap("const SAVE = null;", f'const SAVE = {{ key: "vcs:end-of-the-world", rom: "{hashlib.sha1(rom.read_bytes()).hexdigest()[:10]}" }};')
 between("  vcs = mem.exports;\n", "\n  requestAnimationFrame", f'''  vcs = mem.exports;
   return fetch("end-of-the-world.a26?v={build}");
 }}).then((r) => {{
@@ -64,6 +67,7 @@ between("  vcs = mem.exports;\n", "\n  requestAnimationFrame", f'''  vcs = mem.e
   return r.arrayBuffer();
 }}).then((b) => {{
   insert(new Uint8Array(b), "The End of the World Was Nice");
+  restore();
   requestAnimationFrame''')
 swap('say("The emulator could not load.", true)', 'say("The game could not load. Try reloading the page.", true)')
 (docs / "index.html").write_text(page)
